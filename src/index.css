@@ -1,1 +1,28 @@
 @import 'tailwindcss';
+
+/* Loading placeholder: a soft green block with a light sweeping across it. */
+@keyframes skeleton-shimmer {
+  100% { transform: translateX(100%); }
+}
+
+@layer components {
+  .skeleton {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background-color: color-mix(in oklab, var(--color-green-100) 85%, transparent);
+  }
+
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
+    animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton::after { display: none; }
+  }
+}

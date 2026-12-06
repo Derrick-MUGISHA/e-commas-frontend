@@ -10,7 +10,7 @@ import PageState from "../../components/ui/PageState";
 import Card from "../../components/ui/Card";
 import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
-import { ListSkeleton } from "../../components/ui/QueryState";
+import { CheckoutSkeleton } from "../../components/ui/Skeleton";
 import AddressFields from "../../components/orders/AddressFields";
 import CardFields from "../../components/orders/CardFields";
 import { useCart } from "../../hooks/useCart";
@@ -102,7 +102,7 @@ export default function CheckoutPage() {
     if (!buyNowItem && cartLoading) {
         return (
             <UserLayout>
-                <Container><ListSkeleton label="Loading checkout" /></Container>
+                <Container><CheckoutSkeleton /></Container>
             </UserLayout>
         );
     }

@@ -7,7 +7,8 @@ import PageHeader from "../../components/ui/PageHeader";
 import PageState from "../../components/ui/PageState";
 import Button from "../../components/ui/Button";
 import Pagination from "../../components/ui/Pagination";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { OrderRowsSkeleton } from "../../components/ui/Skeleton";
 import OrderRow from "../../components/orders/OrderRow";
 import StatusTabs from "../../components/orders/StatusTabs";
 import { useMyOrders } from "../../hooks/useOrders";
@@ -29,7 +30,7 @@ export default function OrdersPage() {
 
                 <StatusTabs value={filters.status} onChange={(status) => setFilters({ status })} />
 
-                {isPending && <ListSkeleton label="Loading orders" />}
+                {isPending && <OrderRowsSkeleton />}
 
                 {isError && <QueryError error={error} onRetry={refetch} />}
 

@@ -6,7 +6,8 @@ import PageHeader from "../../components/ui/PageHeader";
 import Card from "../../components/ui/Card";
 import Button from "../../components/ui/Button";
 import { StatusBadge } from "../../components/ui/Badge";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { DashboardSkeleton } from "../../components/ui/Skeleton";
 import StatCard from "../../components/dashboard/StatCard";
 import ShopForm from "../../components/shops/ShopForm";
 import { useMe } from "../../hooks/useAuth";
@@ -34,7 +35,7 @@ function SellerOverview() {
     const { data, isPending, isError, error, refetch } = useMyShop();
     const updateShop = useUpdateMyShop();
 
-    if (isPending) return <ListSkeleton label="Loading your shop" />;
+    if (isPending) return <DashboardSkeleton />;
     if (isError) return <QueryError error={error} onRetry={refetch} />;
 
     const { shop, stats } = data;
@@ -78,17 +79,17 @@ function AdminOverview() {
     const users = useUsers({ limit: 1 });
     const orders = useAllOrders({ limit: 1 });
     const toShip = useAllOrders({ status: "PAID", limit: 1 });
-    const { data: categories } = useCategories();
+    const { data: categories, isPending: categoriesLoading } = useCategories();
 
     return (
         <>
             <PageHeader title="Admin overview" description="Everything happening in the marketplace." />
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <StatCard icon={Users} label="Users" value={users.data?.pagination.total} to="/dashboard/users" />
-                <StatCard icon={ReceiptText} label="Orders" value={orders.data?.pagination.total} to="/dashboard/orders" />
-                <StatCard icon={Truck} label="Paid, waiting to ship" value={toShip.data?.pagination.total} to="/dashboard/orders?status=PAID" />
-                <StatCard icon={LayoutGrid} label="Categories" value={categories?.length} to="/dashboard/categories" />
+                <StatCard icon={Users} label="Users" value={users.data?.pagination.total} loading={users.isPending} to="/dashboard/users" />
+                <StatCard icon={ReceiptText} label="Orders" value={orders.data?.pagination.total} loading={orders.isPending} to="/dashboard/orders" />
+                <StatCard icon={Truck} label="Paid, waiting to ship" value={toShip.data?.pagination.total} loading={toShip.isPending} to="/dashboard/orders?status=PAID" />
+                <StatCard icon={LayoutGrid} label="Categories" value={categories?.length} loading={categoriesLoading} to="/dashboard/categories" />
             </div>
         </>
     );

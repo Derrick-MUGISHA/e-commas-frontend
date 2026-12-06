@@ -6,7 +6,8 @@ import UserLayout from "../layout/UserLayout";
 import Container from "../components/ui/Container";
 import PageHeader from "../components/ui/PageHeader";
 import PageState from "../components/ui/PageState";
-import { ListSkeleton, QueryError } from "../components/ui/QueryState";
+import { QueryError } from "../components/ui/QueryState";
+import { TileGridSkeleton } from "../components/ui/Skeleton";
 import { useCategories } from "../hooks/useCategories";
 
 export default function CategoriesPage() {
@@ -21,7 +22,7 @@ export default function CategoriesPage() {
                     description="Pick a category to see its products."
                 />
 
-                {isPending && <ListSkeleton label="Loading categories" />}
+                {isPending && <TileGridSkeleton label="Loading categories" icon="size-12 rounded-xl" arrow />}
 
                 {isError && <QueryError error={error} onRetry={refetch} />}
 

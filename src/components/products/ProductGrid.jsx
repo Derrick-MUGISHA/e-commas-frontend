@@ -3,6 +3,7 @@ import { PackageOpen } from "lucide-react";
 
 import ProductCard from "./ProductCard";
 import PageState from "../ui/PageState";
+import { ProductGridSkeleton } from "../ui/Skeleton";
 import { QueryError } from "../ui/QueryState";
 
 // Product list with its loading, error and empty states.
@@ -17,24 +18,7 @@ export default function ProductGrid({
 }) {
 
     if (isPending) {
-        return (
-            <ul
-                role="status"
-                aria-label="Loading products"
-                className="grid gap-4 min-[380px]:grid-cols-2 sm:grid-cols-3 md:gap-5 lg:grid-cols-4"
-            >
-                {Array.from({ length: 8 }, (_, index) => (
-                    <li
-                        key={index}
-                        aria-hidden="true"
-                        className="
-                            aspect-[4/6] rounded-2xl border border-green-100
-                            bg-white/70 motion-safe:animate-pulse
-                        "
-                    />
-                ))}
-            </ul>
-        );
+        return <ProductGridSkeleton />;
     }
 
     if (isError) {

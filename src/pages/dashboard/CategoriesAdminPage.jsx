@@ -9,7 +9,8 @@ import Card from "../../components/ui/Card";
 import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
 import { TextField } from "../../components/ui/FormField";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { RowListSkeleton } from "../../components/ui/Skeleton";
 import { useCategories, useCreateCategory, useDeleteCategory, useUpdateCategory } from "../../hooks/useCategories";
 import { useForm } from "../../hooks/useForm";
 import { getErrorMessage, getFieldErrors } from "../../utils/format";
@@ -38,7 +39,7 @@ export default function CategoriesAdminPage() {
                 <Alert tone="error" className="mb-4">{getErrorMessage(deleteCategory.error)}</Alert>
             )}
 
-            {isPending && <ListSkeleton label="Loading categories" />}
+            {isPending && <RowListSkeleton label="Loading categories" actions={2} />}
 
             {isError && <QueryError error={error} onRetry={refetch} />}
 

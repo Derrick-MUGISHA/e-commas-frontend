@@ -11,7 +11,8 @@ import Button from "../../components/ui/Button";
 import Badge from "../../components/ui/Badge";
 import Pagination from "../../components/ui/Pagination";
 import { SelectField, TextField } from "../../components/ui/FormField";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { RowListSkeleton } from "../../components/ui/Skeleton";
 import { useUsers } from "../../hooks/useUsers";
 import { cleanParams, useQueryParams } from "../../hooks/useQueryParams";
 import { roles } from "../../data/dashboard";
@@ -67,7 +68,7 @@ export default function UsersPage() {
                 </form>
             </Card>
 
-            {isPending && <ListSkeleton label="Loading users" />}
+            {isPending && <RowListSkeleton label="Loading users" actions={1} />}
 
             {isError && <QueryError error={error} onRetry={refetch} />}
 

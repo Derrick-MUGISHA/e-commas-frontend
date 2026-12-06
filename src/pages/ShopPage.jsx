@@ -8,7 +8,8 @@ import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import PageState from "../components/ui/PageState";
 import Pagination from "../components/ui/Pagination";
-import { ListSkeleton, QueryError } from "../components/ui/QueryState";
+import { QueryError } from "../components/ui/QueryState";
+import { ShopPageSkeleton } from "../components/ui/Skeleton";
 import ProductGrid from "../components/products/ProductGrid";
 import ShopLogo from "../components/shops/ShopLogo";
 import { useShop, useShopProducts } from "../hooks/useShops";
@@ -30,7 +31,7 @@ export default function ShopPage() {
                     All shops
                 </Button>
 
-                {shop.isPending && <ListSkeleton rows={2} label="Loading shop" />}
+                {shop.isPending && <ShopPageSkeleton />}
 
                 {missing && (
                     <PageState

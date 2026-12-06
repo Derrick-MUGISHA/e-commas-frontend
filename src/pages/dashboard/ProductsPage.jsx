@@ -11,7 +11,8 @@ import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
 import Pagination from "../../components/ui/Pagination";
 import { TextField } from "../../components/ui/FormField";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { RowListSkeleton } from "../../components/ui/Skeleton";
 import { useMe } from "../../hooks/useAuth";
 import { useBrowseProducts } from "../../hooks/useProducts";
 import { useDeleteProduct } from "../../hooks/useProductAdmin";
@@ -68,7 +69,7 @@ export default function ProductsPage() {
                 <Alert tone="error" className="mb-4">{getErrorMessage(deleteProduct.error)}</Alert>
             )}
 
-            {isPending && <ListSkeleton label="Loading products" />}
+            {isPending && <RowListSkeleton label="Loading products" thumbnail actions={3} />}
 
             {isError && <QueryError error={error} onRetry={refetch} />}
 

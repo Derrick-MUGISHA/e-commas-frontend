@@ -8,7 +8,8 @@ import { StarInput, Stars } from "./StarRating";
 import Alert from "../ui/Alert";
 import Button from "../ui/Button";
 import { TextAreaField } from "../ui/FormField";
-import { ListSkeleton, QueryError } from "../ui/QueryState";
+import { QueryError } from "../ui/QueryState";
+import { ReviewListSkeleton } from "../ui/Skeleton";
 import { useMe } from "../../hooks/useAuth";
 import { useComments, useCreateComment } from "../../hooks/useComments";
 import { getErrorMessage, getFieldErrors } from "../../utils/format";
@@ -104,7 +105,7 @@ export default function ProductReviews({ product }) {
 
             {/* Review List */}
             <div className="min-w-0">
-                {isPending && <ListSkeleton rows={3} label="Loading reviews" />}
+                {isPending && <ReviewListSkeleton />}
 
                 {isError && <QueryError error={error} onRetry={refetch} />}
 

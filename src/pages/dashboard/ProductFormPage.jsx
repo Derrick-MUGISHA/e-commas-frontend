@@ -7,7 +7,8 @@ import PageHeader from "../../components/ui/PageHeader";
 import PageState from "../../components/ui/PageState";
 import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { ProductEditSkeleton } from "../../components/ui/Skeleton";
 import ProductForm from "../../components/products/ProductForm";
 import ProductImages from "../../components/products/ProductImages";
 import { useProduct } from "../../hooks/useProducts";
@@ -61,7 +62,7 @@ function EditProduct({ id }) {
     const updateProduct = useUpdateProduct();
     const missing = [400, 404].includes(error?.response?.status);
 
-    if (isPending) return <ListSkeleton label="Loading product" />;
+    if (isPending) return <ProductEditSkeleton />;
 
     if (missing) {
         return (

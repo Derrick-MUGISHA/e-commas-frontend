@@ -4,7 +4,8 @@ import { LogOut, Monitor, Smartphone } from "lucide-react";
 
 import Alert from "../ui/Alert";
 import Button from "../ui/Button";
-import { ListSkeleton, QueryError } from "../ui/QueryState";
+import { QueryError } from "../ui/QueryState";
+import { SessionListSkeleton } from "../ui/Skeleton";
 import { useLogoutAll, useSessions } from "../../hooks/useAuth";
 import { formatDate, getErrorMessage } from "../../utils/format";
 
@@ -33,7 +34,7 @@ export default function SessionList() {
 
     return (
         <div className="space-y-4">
-            {isPending && <ListSkeleton rows={2} label="Loading devices" />}
+            {isPending && <SessionListSkeleton />}
 
             {isError && <QueryError error={error} onRetry={refetch} />}
 

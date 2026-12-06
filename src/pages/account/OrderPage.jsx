@@ -10,7 +10,8 @@ import Card from "../../components/ui/Card";
 import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
 import { StatusBadge } from "../../components/ui/Badge";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { OrderDetailSkeleton } from "../../components/ui/Skeleton";
 import OrderItems from "../../components/orders/OrderItems";
 import OrderStatusActions from "../../components/orders/OrderStatusActions";
 import PayOrderForm from "../../components/orders/PayOrderForm";
@@ -38,7 +39,7 @@ export default function OrderPage() {
                     Back to orders
                 </Button>
 
-                {isPending && <ListSkeleton label="Loading order" />}
+                {isPending && <OrderDetailSkeleton />}
 
                 {missing && (
                     <PageState icon={PackageOpen} title="Order not found" description="This order doesn't exist or isn't yours.">

@@ -11,7 +11,8 @@ import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
 import Badge, { StatusBadge } from "../../components/ui/Badge";
 import { SelectField } from "../../components/ui/FormField";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { UserDetailSkeleton } from "../../components/ui/Skeleton";
 import OrderRow from "../../components/orders/OrderRow";
 import { useMe } from "../../hooks/useAuth";
 import { useUpdateUserRole, useUser } from "../../hooks/useUsers";
@@ -32,7 +33,7 @@ export default function UserPage() {
                 All users
             </Button>
 
-            {isPending && <ListSkeleton label="Loading user" />}
+            {isPending && <UserDetailSkeleton />}
 
             {missing && <PageState icon={UserX} title="User not found" />}
 

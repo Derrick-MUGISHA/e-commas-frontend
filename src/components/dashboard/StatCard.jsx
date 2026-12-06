@@ -1,8 +1,10 @@
 
 import { Link } from "react-router-dom";
 
+import { Bone } from "../ui/Skeleton";
+
 // One number on the dashboard, optionally linking to the full list.
-export default function StatCard({ icon: Icon, label, value, to }) {
+export default function StatCard({ icon: Icon, label, value, to, loading = false }) {
 
     const content = (
         <>
@@ -17,9 +19,13 @@ export default function StatCard({ icon: Icon, label, value, to }) {
                 <span className="block text-xs font-medium uppercase tracking-widest text-emerald-700/70">
                     {label}
                 </span>
-                <span className="mt-1 block truncate text-2xl font-extrabold tabular-nums text-emerald-900">
-                    {value ?? "—"}
-                </span>
+                {loading ? (
+                    <Bone className="mt-2 h-6 w-20 rounded-lg" />
+                ) : (
+                    <span className="mt-1 block truncate text-2xl font-extrabold tabular-nums text-emerald-900">
+                        {value ?? "—"}
+                    </span>
+                )}
             </span>
         </>
     );

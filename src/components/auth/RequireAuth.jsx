@@ -7,7 +7,7 @@ import UserLayout from "../../layout/UserLayout";
 import Container from "../ui/Container";
 import PageState from "../ui/PageState";
 import Button from "../ui/Button";
-import { ListSkeleton } from "../ui/QueryState";
+import { PageSkeleton } from "../ui/Skeleton";
 
 // Shows the page only to signed-in users (and, if given, only to these roles).
 export default function RequireAuth({ roles, children }) {
@@ -19,7 +19,7 @@ export default function RequireAuth({ roles, children }) {
         return (
             <UserLayout>
                 <Container>
-                    <ListSkeleton label="Checking your session" />
+                    <PageSkeleton label="Checking your session" />
                 </Container>
             </UserLayout>
         );

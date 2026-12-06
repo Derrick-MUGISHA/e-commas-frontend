@@ -10,7 +10,8 @@ import PageState from "../components/ui/PageState";
 import Button from "../components/ui/Button";
 import Pagination from "../components/ui/Pagination";
 import { TextField } from "../components/ui/FormField";
-import { ListSkeleton, QueryError } from "../components/ui/QueryState";
+import { QueryError } from "../components/ui/QueryState";
+import { TileGridSkeleton } from "../components/ui/Skeleton";
 import ShopLogo from "../components/shops/ShopLogo";
 import { useShops } from "../hooks/useShops";
 import { cleanParams, useQueryParams } from "../hooks/useQueryParams";
@@ -47,7 +48,7 @@ export default function ShopsPage() {
                     }
                 />
 
-                {isPending && <ListSkeleton label="Loading shops" />}
+                {isPending && <TileGridSkeleton label="Loading shops" />}
 
                 {isError && <QueryError error={error} onRetry={refetch} />}
 
