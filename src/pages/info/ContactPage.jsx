@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { CircleHelp, Mail, Send } from "lucide-react";
+import { Mail } from "lucide-react";
 
 import UserLayout from "../../layout/UserLayout";
 import Container from "../../components/ui/Container";
@@ -54,7 +54,7 @@ export default function ContactPage() {
                                 onChange={handleChange}
                             />
 
-                            <Button type="submit" icon={Send}>Write email</Button>
+                            <Button type="submit">Write email</Button>
                         </form>
                     </Card>
 
@@ -74,7 +74,7 @@ export default function ContactPage() {
                                 Most questions about payment, cancelling and selling are answered in the{" "}
                                 <Link to="/faq" className="font-semibold text-emerald-700 hover:underline">FAQ</Link>.
                             </p>
-                            <Button to="/faq" variant="secondary" size="sm" icon={CircleHelp} className="mt-4">
+                            <Button to="/faq" variant="secondary" size="sm" className="mt-4">
                                 Read the FAQ
                             </Button>
                         </Card>

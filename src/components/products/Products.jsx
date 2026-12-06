@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router-dom'
 import { useProducts } from '../../hooks/useProducts'
 import SortDropdown from '../ui/SortDropdown'
 import ProductCard from './ProductCard'
+import { ProductGridSkeleton } from '../ui/Skeleton'
 
 export default function Products() {
   const { data: products = [], isPending, isError, refetch } = useProducts()
@@ -30,7 +31,7 @@ export default function Products() {
         </div>
         {products.length > 1 && <SortDropdown value={sort} onChange={changeSort} />}
       </header>
-      {isPending && <p role="status" className="py-12 text-center">Loading products…</p>}
+      {isPending && <ProductGridSkeleton count={10} className="grid gap-4 min-[380px]:grid-cols-2 sm:grid-cols-3 md:gap-5 lg:grid-cols-4 xl:grid-cols-5" />}
       {isError && <p role="alert" className="py-12 text-center">Couldn’t load products. <button className="underline" onClick={() => refetch()}>Try again</button></p>}
       {!isPending && !isError && !products.length && <p className="py-12 text-center">No products available.</p>}
       <ul className="grid gap-4 min-[380px]:grid-cols-2 sm:grid-cols-3 md:gap-5 lg:grid-cols-4 xl:grid-cols-5">

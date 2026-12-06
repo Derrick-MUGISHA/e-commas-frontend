@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { AlertTriangle, Eye, ImageOff, Package, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { AlertTriangle, Eye, ImageOff, Pencil, Trash2 } from "lucide-react";
 
 import DashboardLayout from "../../layout/DashboardLayout";
 import PageHeader from "../../components/ui/PageHeader";
@@ -11,7 +11,8 @@ import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
 import Pagination from "../../components/ui/Pagination";
 import { TextField } from "../../components/ui/FormField";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { RowListSkeleton } from "../../components/ui/Skeleton";
 import { useMe } from "../../hooks/useAuth";
 import { useBrowseProducts } from "../../hooks/useProducts";
 import { useDeleteProduct } from "../../hooks/useProductAdmin";
@@ -49,7 +50,7 @@ export default function ProductsPage() {
             <PageHeader
                 title="Products"
                 description={user.role === "ADMIN" ? "Every product in the store." : "Products in your shop."}
-                actions={<Button to="/dashboard/products/new" icon={Plus}>Add product</Button>}
+                actions={<Button to="/dashboard/products/new">Add product</Button>}
             />
 
             <form onSubmit={handleSearch} className="mb-6 flex items-end gap-2">
@@ -61,24 +62,23 @@ export default function ProductsPage() {
                     onChange={(event) => setText(event.target.value)}
                     className="flex-1"
                 />
-                <Button type="submit" variant="secondary" icon={Search}>Search</Button>
+                <Button type="submit" variant="secondary">Search</Button>
             </form>
 
             {deleteProduct.isError && (
                 <Alert tone="error" className="mb-4">{getErrorMessage(deleteProduct.error)}</Alert>
             )}
 
-            {isPending && <ListSkeleton label="Loading products" />}
+            {isPending && <RowListSkeleton label="Loading products" thumbnail actions={3} />}
 
             {isError && <QueryError error={error} onRetry={refetch} />}
 
             {data && !products.length && (
                 <PageState
-                    icon={Package}
                     title="No products yet"
                     description={filters.search ? "Nothing matches your search." : "Add your first product to start selling."}
                 >
-                    <Button to="/dashboard/products/new" icon={Plus}>Add product</Button>
+                    <Button to="/dashboard/products/new">Add product</Button>
                 </PageState>
             )}
 

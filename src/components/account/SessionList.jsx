@@ -1,10 +1,11 @@
 
 import { useNavigate } from "react-router-dom";
-import { LogOut, Monitor, Smartphone } from "lucide-react";
+import { Monitor, Smartphone } from "lucide-react";
 
 import Alert from "../ui/Alert";
 import Button from "../ui/Button";
-import { ListSkeleton, QueryError } from "../ui/QueryState";
+import { QueryError } from "../ui/QueryState";
+import { SessionListSkeleton } from "../ui/Skeleton";
 import { useLogoutAll, useSessions } from "../../hooks/useAuth";
 import { formatDate, getErrorMessage } from "../../utils/format";
 
@@ -33,7 +34,7 @@ export default function SessionList() {
 
     return (
         <div className="space-y-4">
-            {isPending && <ListSkeleton rows={2} label="Loading devices" />}
+            {isPending && <SessionListSkeleton />}
 
             {isError && <QueryError error={error} onRetry={refetch} />}
 
@@ -59,7 +60,7 @@ export default function SessionList() {
 
             {logoutAll.isError && <Alert tone="error">{getErrorMessage(logoutAll.error)}</Alert>}
 
-            <Button variant="danger" icon={LogOut} loading={logoutAll.isPending} onClick={handleLogoutAll}>
+            <Button variant="danger" loading={logoutAll.isPending} onClick={handleLogoutAll}>
                 Sign out everywhere
             </Button>
         </div>

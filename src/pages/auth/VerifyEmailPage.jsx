@@ -1,6 +1,5 @@
 
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { MailCheck, RotateCw } from "lucide-react";
 
 import AuthCard from "../../components/auth/AuthCard";
 import Alert from "../../components/ui/Alert";
@@ -32,7 +31,6 @@ export default function VerifyEmailPage() {
 
     return (
         <AuthCard
-            icon={MailCheck}
             title="Check your email"
             description={
                 state?.email
@@ -92,7 +90,6 @@ export default function VerifyEmailPage() {
 
                 <Button
                     variant="ghost"
-                    icon={RotateCw}
                     loading={resend.isPending}
                     disabled={!values.email}
                     onClick={() => resend.mutate(values.email)}

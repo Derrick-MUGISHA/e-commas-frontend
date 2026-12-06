@@ -1,5 +1,5 @@
 
-import { ClipboardList, Info } from "lucide-react";
+import { Info } from "lucide-react";
 
 import DashboardLayout from "../../layout/DashboardLayout";
 import PageHeader from "../../components/ui/PageHeader";
@@ -7,7 +7,8 @@ import PageState from "../../components/ui/PageState";
 import Card from "../../components/ui/Card";
 import Pagination from "../../components/ui/Pagination";
 import { StatusBadge } from "../../components/ui/Badge";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { ShopOrdersSkeleton } from "../../components/ui/Skeleton";
 import OrderItems from "../../components/orders/OrderItems";
 import OrderStatusActions from "../../components/orders/OrderStatusActions";
 import StatusTabs from "../../components/orders/StatusTabs";
@@ -31,13 +32,12 @@ export default function ShopOrdersPage() {
 
             <StatusTabs value={filters.status} onChange={(status) => setFilters({ status })} />
 
-            {isPending && <ListSkeleton label="Loading orders" />}
+            {isPending && <ShopOrdersSkeleton />}
 
             {isError && <QueryError error={error} onRetry={refetch} />}
 
             {data && !orders.length && (
                 <PageState
-                    icon={ClipboardList}
                     title="No orders yet"
                     description={filters.status ? "No orders with this status." : "Orders for your products will appear here."}
                 />

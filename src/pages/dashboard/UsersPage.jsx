@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight, Search, Users } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 import DashboardLayout from "../../layout/DashboardLayout";
 import PageHeader from "../../components/ui/PageHeader";
@@ -11,7 +11,8 @@ import Button from "../../components/ui/Button";
 import Badge from "../../components/ui/Badge";
 import Pagination from "../../components/ui/Pagination";
 import { SelectField, TextField } from "../../components/ui/FormField";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { RowListSkeleton } from "../../components/ui/Skeleton";
 import { useUsers } from "../../hooks/useUsers";
 import { cleanParams, useQueryParams } from "../../hooks/useQueryParams";
 import { roles } from "../../data/dashboard";
@@ -63,16 +64,16 @@ export default function UsersPage() {
                         onChange={(event) => setFilters({ verified: event.target.value })}
                     />
 
-                    <Button type="submit" variant="secondary" icon={Search}>Search</Button>
+                    <Button type="submit" variant="secondary">Search</Button>
                 </form>
             </Card>
 
-            {isPending && <ListSkeleton label="Loading users" />}
+            {isPending && <RowListSkeleton label="Loading users" actions={1} />}
 
             {isError && <QueryError error={error} onRetry={refetch} />}
 
             {data && !users.length && (
-                <PageState icon={Users} title="No users found" description="Try other filters." />
+                <PageState title="No users found" description="Try other filters." />
             )}
 
             {users.length > 0 && (

@@ -1,6 +1,6 @@
 
 import { useLocation, useParams } from "react-router-dom";
-import { ArrowLeft, PackageOpen, XCircle } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import UserLayout from "../../layout/UserLayout";
 import Container from "../../components/ui/Container";
@@ -10,7 +10,8 @@ import Card from "../../components/ui/Card";
 import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
 import { StatusBadge } from "../../components/ui/Badge";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { OrderDetailSkeleton } from "../../components/ui/Skeleton";
 import OrderItems from "../../components/orders/OrderItems";
 import OrderStatusActions from "../../components/orders/OrderStatusActions";
 import PayOrderForm from "../../components/orders/PayOrderForm";
@@ -38,10 +39,10 @@ export default function OrderPage() {
                     Back to orders
                 </Button>
 
-                {isPending && <ListSkeleton label="Loading order" />}
+                {isPending && <OrderDetailSkeleton />}
 
                 {missing && (
-                    <PageState icon={PackageOpen} title="Order not found" description="This order doesn't exist or isn't yours.">
+                    <PageState title="Order not found" description="This order doesn't exist or isn't yours.">
                         <Button to="/orders">My orders</Button>
                     </PageState>
                 )}
@@ -164,7 +165,6 @@ function OrderDetails({ order, user }) {
                                 {canCancel && (
                                     <Button
                                         variant="danger"
-                                        icon={XCircle}
                                         loading={cancel.isPending}
                                         onClick={handleCancel}
                                         className="w-full"

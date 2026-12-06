@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { AlertTriangle, ImageOff, Trash2 } from "lucide-react";
+import { AlertTriangle, ImageOff } from "lucide-react";
 
 import Button from "../ui/Button";
 import QuantityStepper from "../ui/QuantityStepper";
@@ -74,7 +74,6 @@ export default function CartItem({ item, busy, onQuantityChange, onRemove }) {
                     <Button
                         variant="ghost"
                         size="sm"
-                        icon={Trash2}
                         disabled={busy}
                         onClick={onRemove}
                         className="text-red-600 hover:bg-red-50"

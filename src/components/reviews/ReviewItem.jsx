@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { MessageSquareReply, ThumbsDown, ThumbsUp, Trash2 } from "lucide-react";
+import { ThumbsDown, ThumbsUp } from "lucide-react";
 
 import { Stars } from "./StarRating";
 import Alert from "../ui/Alert";
@@ -93,7 +93,6 @@ export default function ReviewItem({ productId, comment, user }) {
                     <Button
                         variant="ghost"
                         size="sm"
-                        icon={MessageSquareReply}
                         aria-expanded={replying}
                         onClick={() => setReplying(!replying)}
                     >
@@ -105,7 +104,6 @@ export default function ReviewItem({ productId, comment, user }) {
                     <Button
                         variant="ghost"
                         size="sm"
-                        icon={Trash2}
                         loading={remove.isPending}
                         onClick={handleDelete}
                         className="text-red-600 hover:bg-red-50"

@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, Store } from "lucide-react";
+import { Search } from "lucide-react";
 
 import UserLayout from "../layout/UserLayout";
 import Container from "../components/ui/Container";
@@ -10,7 +10,8 @@ import PageState from "../components/ui/PageState";
 import Button from "../components/ui/Button";
 import Pagination from "../components/ui/Pagination";
 import { TextField } from "../components/ui/FormField";
-import { ListSkeleton, QueryError } from "../components/ui/QueryState";
+import { QueryError } from "../components/ui/QueryState";
+import { TileGridSkeleton } from "../components/ui/Skeleton";
 import ShopLogo from "../components/shops/ShopLogo";
 import { useShops } from "../hooks/useShops";
 import { cleanParams, useQueryParams } from "../hooks/useQueryParams";
@@ -47,13 +48,12 @@ export default function ShopsPage() {
                     }
                 />
 
-                {isPending && <ListSkeleton label="Loading shops" />}
+                {isPending && <TileGridSkeleton label="Loading shops" />}
 
                 {isError && <QueryError error={error} onRetry={refetch} />}
 
                 {!isPending && !isError && !shops.length && (
                     <PageState
-                        icon={Store}
                         title="No shops found"
                         description={filters.search ? "Try another name." : "Shops will appear here once sellers join."}
                     />

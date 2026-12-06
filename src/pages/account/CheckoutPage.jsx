@@ -1,7 +1,6 @@
 
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Lock, ShoppingCart } from "lucide-react";
 
 import UserLayout from "../../layout/UserLayout";
 import Container from "../../components/ui/Container";
@@ -10,7 +9,7 @@ import PageState from "../../components/ui/PageState";
 import Card from "../../components/ui/Card";
 import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
-import { ListSkeleton } from "../../components/ui/QueryState";
+import { CheckoutSkeleton } from "../../components/ui/Skeleton";
 import AddressFields from "../../components/orders/AddressFields";
 import CardFields from "../../components/orders/CardFields";
 import { useCart } from "../../hooks/useCart";
@@ -102,7 +101,7 @@ export default function CheckoutPage() {
     if (!buyNowItem && cartLoading) {
         return (
             <UserLayout>
-                <Container><ListSkeleton label="Loading checkout" /></Container>
+                <Container><CheckoutSkeleton /></Container>
             </UserLayout>
         );
     }
@@ -112,7 +111,6 @@ export default function CheckoutPage() {
             <UserLayout>
                 <Container>
                     <PageState
-                        icon={ShoppingCart}
                         title="Nothing to check out"
                         description="Your cart is empty. Add a product first."
                     >
@@ -190,7 +188,7 @@ export default function CheckoutPage() {
                             </Alert>
                         )}
 
-                        <Button type="submit" icon={Lock} loading={purchase.isPending} className="mt-5 w-full">
+                        <Button type="submit" loading={purchase.isPending} className="mt-5 w-full">
                             Pay {formatPrice(total)}
                         </Button>
                     </Card>

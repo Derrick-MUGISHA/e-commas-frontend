@@ -1,5 +1,4 @@
 
-import { Store, UserPlus } from "lucide-react";
 
 import UserLayout from "../../layout/UserLayout";
 import Container from "../../components/ui/Container";
@@ -18,8 +17,8 @@ export default function AboutPage() {
                     description="A marketplace where independent shops sell, and you buy from all of them in one place."
                     actions={
                         <>
-                            <Button to="/shops" variant="secondary" icon={Store}>Browse shops</Button>
-                            <Button to="/register" icon={UserPlus}>Join</Button>
+                            <Button to="/shops" variant="secondary">Browse shops</Button>
+                            <Button to="/register">Join</Button>
                         </>
                     }
                 />

@@ -1,6 +1,5 @@
 
 import { Link } from "react-router-dom";
-import { KeyRound } from "lucide-react";
 
 import AuthCard from "../../components/auth/AuthCard";
 import Alert from "../../components/ui/Alert";
@@ -23,7 +22,6 @@ export default function ForgotPasswordPage() {
 
     return (
         <AuthCard
-            icon={KeyRound}
             title="Forgot your password?"
             description="Enter your email and we'll send you a link to choose a new one."
             footer={

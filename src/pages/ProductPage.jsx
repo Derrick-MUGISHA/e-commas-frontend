@@ -2,17 +2,7 @@
 import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 
-import {
-    ArrowLeft,
-    Store,
-    PackageOpen,
-    ImageOff,
-    Minus,
-    Plus,
-    Check,
-    AlertCircle,
-    RefreshCw
-} from "lucide-react";
+import { ArrowLeft, Store, ImageOff, Minus, Plus, Check } from "lucide-react";
 
 import { useProduct } from "../hooks/useProducts";
 import UserLayout from "../layout/UserLayout";
@@ -61,11 +51,10 @@ export default function ProductPage() {
                 {/* Error State */}
                 {isError && !missing && (
                     <PageState
-                        icon={AlertCircle}
                         title="Something went wrong"
                         description="We couldn't load this product. Please try again."
                     >
-                        <Button icon={RefreshCw} onClick={() => refetch()}>
+                        <Button onClick={() => refetch()}>
                             Try again
                         </Button>
                     </PageState>
@@ -74,7 +63,6 @@ export default function ProductPage() {
                 {/* Product Not Found */}
                 {missing && (
                     <PageState
-                        icon={PackageOpen}
                         title="Product not found"
                         description="This product may have been removed or is no longer available."
                     >
@@ -753,7 +741,6 @@ function ProductDetails({ product }) {
                                     to={`/shops/${shop.slug}`}
                                     variant="secondary"
                                     size="sm"
-                                    icon={Store}
                                     className="mt-4"
                                 >
                                     Visit shop
@@ -829,11 +816,10 @@ function ProductDetailsSkeleton() {
                 className="
                     rounded-3xl border border-green-100
                     bg-white/70 p-4
-                    motion-safe:animate-pulse
                 "
             >
                 <div className="
-                    aspect-square rounded-2xl bg-green-100
+                    aspect-square rounded-2xl skeleton
                 " />
 
                 <div className="mt-4 flex gap-3">
@@ -842,7 +828,7 @@ function ProductDetailsSkeleton() {
                             key={index}
                             className="
                                 aspect-square w-16 rounded-xl
-                                bg-green-100 sm:w-20
+                                skeleton sm:w-20
                             "
                         />
                     ))}
@@ -856,21 +842,20 @@ function ProductDetailsSkeleton() {
                     space-y-6 rounded-3xl
                     border border-green-100
                     bg-white/70 p-8
-                    motion-safe:animate-pulse
                 "
             >
-                <div className="h-6 w-1/4 rounded-full bg-green-100" />
+                <div className="h-6 w-1/4 rounded-full skeleton" />
 
-                <div className="h-9 w-4/5 rounded-xl bg-green-100" />
+                <div className="h-9 w-4/5 rounded-xl skeleton" />
 
-                <div className="h-4 w-1/2 rounded-full bg-green-50" />
+                <div className="h-4 w-1/2 rounded-full skeleton" />
 
-                <div className="h-10 w-2/5 rounded-xl bg-green-100" />
+                <div className="h-10 w-2/5 rounded-xl skeleton" />
 
                 <div className="space-y-3">
-                    <div className="h-3 w-full rounded-full bg-green-50" />
-                    <div className="h-3 w-full rounded-full bg-green-50" />
-                    <div className="h-3 w-3/4 rounded-full bg-green-50" />
+                    <div className="h-3 w-full rounded-full skeleton" />
+                    <div className="h-3 w-full rounded-full skeleton" />
+                    <div className="h-3 w-3/4 rounded-full skeleton" />
                 </div>
 
                 <div className="grid grid-cols-3 gap-3">
@@ -879,15 +864,15 @@ function ProductDetailsSkeleton() {
                             key={index}
                             className="
                                 aspect-square rounded-xl
-                                bg-green-100
+                                skeleton
                             "
                         />
                     ))}
                 </div>
 
-                <div className="h-12 w-1/3 rounded-xl bg-green-100" />
+                <div className="h-12 w-1/3 rounded-xl skeleton" />
 
-                <div className="h-14 rounded-xl bg-emerald-200" />
+                <div className="h-14 rounded-xl skeleton" />
             </div>
         </div>
     );

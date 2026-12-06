@@ -1,13 +1,12 @@
 
 import { Navigate, useLocation } from "react-router-dom";
-import { ShieldAlert } from "lucide-react";
 
 import { useMe } from "../../hooks/useAuth";
 import UserLayout from "../../layout/UserLayout";
 import Container from "../ui/Container";
 import PageState from "../ui/PageState";
 import Button from "../ui/Button";
-import { ListSkeleton } from "../ui/QueryState";
+import { PageSkeleton } from "../ui/Skeleton";
 
 // Shows the page only to signed-in users (and, if given, only to these roles).
 export default function RequireAuth({ roles, children }) {
@@ -19,7 +18,7 @@ export default function RequireAuth({ roles, children }) {
         return (
             <UserLayout>
                 <Container>
-                    <ListSkeleton label="Checking your session" />
+                    <PageSkeleton label="Checking your session" />
                 </Container>
             </UserLayout>
         );
@@ -34,7 +33,6 @@ export default function RequireAuth({ roles, children }) {
             <UserLayout>
                 <Container>
                     <PageState
-                        icon={ShieldAlert}
                         title="You don't have access to this page"
                         description="This area is for another type of account."
                     >

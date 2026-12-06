@@ -1,5 +1,5 @@
 
-import { ArrowRight, ShoppingCart, Trash2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import UserLayout from "../../layout/UserLayout";
 import Container from "../../components/ui/Container";
@@ -8,7 +8,8 @@ import PageState from "../../components/ui/PageState";
 import Card from "../../components/ui/Card";
 import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { CartSkeleton } from "../../components/ui/Skeleton";
 import CartItem from "../../components/cart/CartItem";
 import { useCart, useClearCart, useRemoveCartItem, useUpdateCartItem } from "../../hooks/useCart";
 import { formatPrice, getErrorMessage } from "../../utils/format";
@@ -36,19 +37,18 @@ export default function CartPage() {
                     title="Your cart"
                     description={cart && `${cart.itemCount} ${cart.itemCount === 1 ? "item" : "items"}`}
                     actions={items.length > 0 && (
-                        <Button variant="danger" size="sm" icon={Trash2} disabled={busy} onClick={handleClear}>
+                        <Button variant="danger" size="sm" disabled={busy} onClick={handleClear}>
                             Clear cart
                         </Button>
                     )}
                 />
 
-                {isPending && <ListSkeleton label="Loading cart" />}
+                {isPending && <CartSkeleton />}
 
                 {isError && <QueryError error={error} onRetry={refetch} />}
 
                 {cart && !items.length && (
                     <PageState
-                        icon={ShoppingCart}
                         title="Your cart is empty"
                         description="Find something you like and add it to your cart."
                     >

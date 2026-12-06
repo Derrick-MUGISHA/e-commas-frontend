@@ -1,13 +1,14 @@
 
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Eye, PackageOpen } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import DashboardLayout from "../../layout/DashboardLayout";
 import PageHeader from "../../components/ui/PageHeader";
 import PageState from "../../components/ui/PageState";
 import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { ProductEditSkeleton } from "../../components/ui/Skeleton";
 import ProductForm from "../../components/products/ProductForm";
 import ProductImages from "../../components/products/ProductImages";
 import { useProduct } from "../../hooks/useProducts";
@@ -61,11 +62,11 @@ function EditProduct({ id }) {
     const updateProduct = useUpdateProduct();
     const missing = [400, 404].includes(error?.response?.status);
 
-    if (isPending) return <ListSkeleton label="Loading product" />;
+    if (isPending) return <ProductEditSkeleton />;
 
     if (missing) {
         return (
-            <PageState icon={PackageOpen} title="Product not found" description="It may have been deleted.">
+            <PageState title="Product not found" description="It may have been deleted.">
                 <Button to="/dashboard/products">Back to products</Button>
             </PageState>
         );
@@ -78,7 +79,7 @@ function EditProduct({ id }) {
             <PageHeader
                 title={product.name}
                 description={product.galleryComplete ? "Edit details, photos and cover image." : "Add at least 4 photos so shoppers can see the product from every side."}
-                actions={<Button to={`/products/${product.id}`} variant="secondary" size="sm" icon={Eye}>View in store</Button>}
+                actions={<Button to={`/products/${product.id}`} variant="secondary" size="sm">View in store</Button>}
             />
 
             {state?.created && (

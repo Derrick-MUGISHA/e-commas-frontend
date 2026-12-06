@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useParams } from "react-router-dom";
-import { ArrowLeft, Ban, CheckCircle2, ReceiptText, UserX } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import DashboardLayout from "../../layout/DashboardLayout";
 import PageHeader from "../../components/ui/PageHeader";
@@ -11,7 +11,8 @@ import Alert from "../../components/ui/Alert";
 import Button from "../../components/ui/Button";
 import Badge, { StatusBadge } from "../../components/ui/Badge";
 import { SelectField } from "../../components/ui/FormField";
-import { ListSkeleton, QueryError } from "../../components/ui/QueryState";
+import { QueryError } from "../../components/ui/QueryState";
+import { UserDetailSkeleton } from "../../components/ui/Skeleton";
 import OrderRow from "../../components/orders/OrderRow";
 import { useMe } from "../../hooks/useAuth";
 import { useUpdateUserRole, useUser } from "../../hooks/useUsers";
@@ -32,9 +33,9 @@ export default function UserPage() {
                 All users
             </Button>
 
-            {isPending && <ListSkeleton label="Loading user" />}
+            {isPending && <UserDetailSkeleton />}
 
-            {missing && <PageState icon={UserX} title="User not found" />}
+            {missing && <PageState title="User not found" />}
 
             {isError && !missing && <QueryError error={error} onRetry={refetch} />}
 
@@ -69,7 +70,7 @@ export default function UserPage() {
                             title="Latest orders"
                             className="lg:col-span-2"
                             actions={user.orderCount > 0 && (
-                                <Button to={`/dashboard/orders?userId=${user.id}`} variant="secondary" size="sm" icon={ReceiptText}>
+                                <Button to={`/dashboard/orders?userId=${user.id}`} variant="secondary" size="sm">
                                     All their orders
                                 </Button>
                             )}
@@ -145,7 +146,6 @@ function ShopStatus({ shop }) {
             <Button
                 variant={suspended ? "primary" : "danger"}
                 size="sm"
-                icon={suspended ? CheckCircle2 : Ban}
                 loading={setStatus.isPending}
                 onClick={handleClick}
             >

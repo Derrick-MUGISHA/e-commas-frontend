@@ -1,5 +1,4 @@
 
-import { Heart, Trash2 } from "lucide-react";
 
 import UserLayout from "../layout/UserLayout";
 import Container from "../components/ui/Container";
@@ -23,7 +22,6 @@ export default function WishlistPage() {
 
                 {!items.length && (
                     <PageState
-                        icon={Heart}
                         title="Your wishlist is empty"
                         description="Tap the heart on a product to save it for later."
                     >
@@ -39,7 +37,6 @@ export default function WishlistPage() {
                             <Button
                                 variant="ghost"
                                 size="sm"
-                                icon={Trash2}
                                 onClick={() => remove(product.id)}
                                 className="text-red-600 hover:bg-red-50"
                             >
