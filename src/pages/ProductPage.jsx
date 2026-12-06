@@ -2,17 +2,7 @@
 import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 
-import {
-    ArrowLeft,
-    Store,
-    PackageOpen,
-    ImageOff,
-    Minus,
-    Plus,
-    Check,
-    AlertCircle,
-    RefreshCw
-} from "lucide-react";
+import { ArrowLeft, Store, ImageOff, Minus, Plus, Check } from "lucide-react";
 
 import { useProduct } from "../hooks/useProducts";
 import UserLayout from "../layout/UserLayout";
@@ -61,11 +51,10 @@ export default function ProductPage() {
                 {/* Error State */}
                 {isError && !missing && (
                     <PageState
-                        icon={AlertCircle}
                         title="Something went wrong"
                         description="We couldn't load this product. Please try again."
                     >
-                        <Button icon={RefreshCw} onClick={() => refetch()}>
+                        <Button onClick={() => refetch()}>
                             Try again
                         </Button>
                     </PageState>
@@ -74,7 +63,6 @@ export default function ProductPage() {
                 {/* Product Not Found */}
                 {missing && (
                     <PageState
-                        icon={PackageOpen}
                         title="Product not found"
                         description="This product may have been removed or is no longer available."
                     >
@@ -753,7 +741,6 @@ function ProductDetails({ product }) {
                                     to={`/shops/${shop.slug}`}
                                     variant="secondary"
                                     size="sm"
-                                    icon={Store}
                                     className="mt-4"
                                 >
                                     Visit shop
@@ -829,7 +816,6 @@ function ProductDetailsSkeleton() {
                 className="
                     rounded-3xl border border-green-100
                     bg-white/70 p-4
-                    motion-safe:animate-pulse
                 "
             >
                 <div className="
@@ -856,7 +842,6 @@ function ProductDetailsSkeleton() {
                     space-y-6 rounded-3xl
                     border border-green-100
                     bg-white/70 p-8
-                    motion-safe:animate-pulse
                 "
             >
                 <div className="h-6 w-1/4 rounded-full skeleton" />

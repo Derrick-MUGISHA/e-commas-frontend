@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight, Search, Users } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 import DashboardLayout from "../../layout/DashboardLayout";
 import PageHeader from "../../components/ui/PageHeader";
@@ -64,7 +64,7 @@ export default function UsersPage() {
                         onChange={(event) => setFilters({ verified: event.target.value })}
                     />
 
-                    <Button type="submit" variant="secondary" icon={Search}>Search</Button>
+                    <Button type="submit" variant="secondary">Search</Button>
                 </form>
             </Card>
 
@@ -73,7 +73,7 @@ export default function UsersPage() {
             {isError && <QueryError error={error} onRetry={refetch} />}
 
             {data && !users.length && (
-                <PageState icon={Users} title="No users found" description="Try other filters." />
+                <PageState title="No users found" description="Try other filters." />
             )}
 
             {users.length > 0 && (

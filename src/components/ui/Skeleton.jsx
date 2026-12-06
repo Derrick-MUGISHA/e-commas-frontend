@@ -119,7 +119,6 @@ export function ProductCardSkeleton() {
                 <Bone className="mt-1.5 h-3 w-2/3" />
                 <div className="mt-auto flex items-center justify-between gap-2 pt-3">
                     <Bone className="h-4 w-24 rounded-md" />
-                    <Bone className="size-8 rounded-lg" />
                 </div>
             </div>
         </div>
@@ -149,7 +148,7 @@ export function TileGridSkeleton({ count = 6, label = "Loading", icon = "size-14
         <Status as="ul" label={label} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {repeat(count).map((index) => (
                 <li key={index} aria-hidden="true" className={`flex items-start gap-4 p-5 ${panel}`}>
-                    <Bone className={`${icon} shrink-0`} />
+                    {icon && <Bone className={`${icon} shrink-0`} />}
                     <div className="min-w-0 flex-1 space-y-2 pt-1">
                         <Bone className="h-4 w-2/3 rounded-md" />
                         <Bone className="h-3 w-1/3" />
@@ -337,7 +336,6 @@ export function StatCardsSkeleton({ count = 4, className = "grid gap-4 sm:grid-c
         <div className={className}>
             {repeat(count).map((index) => (
                 <div key={index} aria-hidden="true" className={`flex items-center gap-4 p-5 ${panel}`}>
-                    <Bone className="size-11 shrink-0 rounded-xl" />
                     <div className="space-y-2">
                         <Bone className="h-3 w-20" />
                         <Bone className="h-6 w-24 rounded-lg" />

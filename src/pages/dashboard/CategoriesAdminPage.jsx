@@ -1,6 +1,5 @@
 
 import { useState } from "react";
-import { LayoutGrid, Pencil, Plus, Trash2 } from "lucide-react";
 
 import DashboardLayout from "../../layout/DashboardLayout";
 import PageHeader from "../../components/ui/PageHeader";
@@ -44,7 +43,7 @@ export default function CategoriesAdminPage() {
             {isError && <QueryError error={error} onRetry={refetch} />}
 
             {!isPending && !isError && !categories.length && (
-                <PageState icon={LayoutGrid} title="No categories yet" description="Create the first one above." />
+                <PageState title="No categories yet" description="Create the first one above." />
             )}
 
             {categories.length > 0 && (
@@ -61,13 +60,12 @@ export default function CategoriesAdminPage() {
                                             {category.description && <p className="text-sm text-slate-500">{category.description}</p>}
                                         </div>
 
-                                        <Button variant="ghost" size="sm" icon={Pencil} onClick={() => setEditingId(category.id)}>
+                                        <Button variant="ghost" size="sm" onClick={() => setEditingId(category.id)}>
                                             Edit
                                         </Button>
                                         <Button
                                             variant="ghost"
                                             size="sm"
-                                            icon={Trash2}
                                             disabled={deleteCategory.isPending}
                                             onClick={() => handleDelete(category)}
                                             className="text-red-600 hover:bg-red-50"
@@ -121,7 +119,7 @@ function CategoryForm({ category, onDone }) {
             )}
 
             <div className="flex gap-2">
-                <Button type="submit" size="sm" icon={category ? undefined : Plus} loading={mutation.isPending} disabled={!values.name.trim()}>
+                <Button type="submit" size="sm" loading={mutation.isPending} disabled={!values.name.trim()}>
                     {category ? "Save" : "Add category"}
                 </Button>
                 {category && <Button variant="ghost" size="sm" onClick={onDone}>Cancel</Button>}

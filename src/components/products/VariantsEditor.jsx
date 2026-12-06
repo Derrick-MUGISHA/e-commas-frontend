@@ -1,5 +1,5 @@
 
-import { Plus, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 
 import Button from "../ui/Button";
 import { TextField } from "../ui/FormField";
@@ -44,7 +44,7 @@ export default function VariantsEditor({ variants, onChange, errors = {} }) {
                 </fieldset>
             ))}
 
-            <Button variant="secondary" size="sm" icon={Plus} onClick={() => onChange([...variants, emptyVariant])}>
+            <Button variant="secondary" size="sm" onClick={() => onChange([...variants, emptyVariant])}>
                 Add variant
             </Button>
         </div>

@@ -1,6 +1,5 @@
 
 import { useNavigate } from "react-router-dom";
-import { Store } from "lucide-react";
 
 import AuthCard from "../../components/auth/AuthCard";
 import ShopForm from "../../components/shops/ShopForm";
@@ -14,7 +13,6 @@ export default function OpenShopPage() {
 
     return (
         <AuthCard
-            icon={Store}
             title="Open your shop"
             description="Start selling on E-Commas. Your account becomes a seller account and you can add products right away."
         >

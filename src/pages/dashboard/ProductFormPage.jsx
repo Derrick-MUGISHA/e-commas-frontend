@@ -1,6 +1,6 @@
 
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Eye, PackageOpen } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import DashboardLayout from "../../layout/DashboardLayout";
 import PageHeader from "../../components/ui/PageHeader";
@@ -66,7 +66,7 @@ function EditProduct({ id }) {
 
     if (missing) {
         return (
-            <PageState icon={PackageOpen} title="Product not found" description="It may have been deleted.">
+            <PageState title="Product not found" description="It may have been deleted.">
                 <Button to="/dashboard/products">Back to products</Button>
             </PageState>
         );
@@ -79,7 +79,7 @@ function EditProduct({ id }) {
             <PageHeader
                 title={product.name}
                 description={product.galleryComplete ? "Edit details, photos and cover image." : "Add at least 4 photos so shoppers can see the product from every side."}
-                actions={<Button to={`/products/${product.id}`} variant="secondary" size="sm" icon={Eye}>View in store</Button>}
+                actions={<Button to={`/products/${product.id}`} variant="secondary" size="sm">View in store</Button>}
             />
 
             {state?.created && (

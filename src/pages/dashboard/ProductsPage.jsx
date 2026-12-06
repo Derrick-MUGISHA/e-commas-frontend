@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { AlertTriangle, Eye, ImageOff, Package, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { AlertTriangle, Eye, ImageOff, Pencil, Trash2 } from "lucide-react";
 
 import DashboardLayout from "../../layout/DashboardLayout";
 import PageHeader from "../../components/ui/PageHeader";
@@ -50,7 +50,7 @@ export default function ProductsPage() {
             <PageHeader
                 title="Products"
                 description={user.role === "ADMIN" ? "Every product in the store." : "Products in your shop."}
-                actions={<Button to="/dashboard/products/new" icon={Plus}>Add product</Button>}
+                actions={<Button to="/dashboard/products/new">Add product</Button>}
             />
 
             <form onSubmit={handleSearch} className="mb-6 flex items-end gap-2">
@@ -62,7 +62,7 @@ export default function ProductsPage() {
                     onChange={(event) => setText(event.target.value)}
                     className="flex-1"
                 />
-                <Button type="submit" variant="secondary" icon={Search}>Search</Button>
+                <Button type="submit" variant="secondary">Search</Button>
             </form>
 
             {deleteProduct.isError && (
@@ -75,11 +75,10 @@ export default function ProductsPage() {
 
             {data && !products.length && (
                 <PageState
-                    icon={Package}
                     title="No products yet"
                     description={filters.search ? "Nothing matches your search." : "Add your first product to start selling."}
                 >
-                    <Button to="/dashboard/products/new" icon={Plus}>Add product</Button>
+                    <Button to="/dashboard/products/new">Add product</Button>
                 </PageState>
             )}
 

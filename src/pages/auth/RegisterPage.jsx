@@ -1,6 +1,5 @@
 
 import { Link, useNavigate } from "react-router-dom";
-import { ShoppingBag, Store, UserPlus } from "lucide-react";
 
 import AuthCard from "../../components/auth/AuthCard";
 import Alert from "../../components/ui/Alert";
@@ -14,14 +13,12 @@ const accountTypes = [
     {
         value: "USER",
         label: "Customer",
-        description: "Buy products",
-        icon: ShoppingBag
+        description: "Buy products"
     },
     {
         value: "SELLER",
         label: "Seller",
-        description: "Open a shop and sell",
-        icon: Store
+        description: "Open a shop and sell"
     }
 ];
 
@@ -53,7 +50,6 @@ export default function RegisterPage() {
 
     return (
         <AuthCard
-            icon={UserPlus}
             title="Create your account"
             description="We'll email you a 6-digit code to confirm your address."
             footer={
@@ -79,7 +75,6 @@ export default function RegisterPage() {
 
                     <div className="grid grid-cols-2 gap-3">
                         {accountTypes.map((type) => {
-                            const Icon = type.icon;
                             const selected = values.role === type.value;
 
                             return (
@@ -98,7 +93,6 @@ export default function RegisterPage() {
                                         }
                                     `}
                                 >
-                                    <Icon size={20} className="text-emerald-700" aria-hidden="true" />
                                     <span className="text-sm font-bold">{type.label}</span>
                                     <span className="text-xs text-slate-500">{type.description}</span>
                                 </button>

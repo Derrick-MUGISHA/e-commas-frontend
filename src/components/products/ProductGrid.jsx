@@ -1,10 +1,9 @@
 
-import { PackageOpen } from "lucide-react";
 
 import ProductCard from "./ProductCard";
 import PageState from "../ui/PageState";
-import { ProductGridSkeleton } from "../ui/Skeleton";
 import { QueryError } from "../ui/QueryState";
+import { ProductGridSkeleton } from "../ui/Skeleton";
 
 // Product list with its loading, error and empty states.
 export default function ProductGrid({
@@ -28,7 +27,6 @@ export default function ProductGrid({
     if (!products.length) {
         return (
             <PageState
-                icon={PackageOpen}
                 title={emptyTitle}
                 description={emptyDescription}
             />

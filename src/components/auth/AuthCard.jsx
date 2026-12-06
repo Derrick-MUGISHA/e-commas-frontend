@@ -2,7 +2,7 @@
 import UserLayout from "../../layout/UserLayout";
 
 // Narrow centered card used by login, register and password pages.
-export default function AuthCard({ icon: Icon, title, description, footer, children }) {
+export default function AuthCard({ title, description, footer, children }) {
 
     return (
         <UserLayout>
@@ -24,15 +24,6 @@ export default function AuthCard({ icon: Icon, title, description, footer, child
                     " />
 
                     <div className="relative">
-                        <span className="
-                            mb-5 flex size-14 items-center
-                            justify-center rounded-2xl
-                            border border-white/60
-                            bg-linear-to-br from-green-300 via-green-500 to-emerald-700
-                            text-white shadow-lg shadow-green-500/30
-                        ">
-                            <Icon size={26} aria-hidden="true" />
-                        </span>
 
                         <h1 className="text-2xl font-extrabold tracking-tight">
                             {title}

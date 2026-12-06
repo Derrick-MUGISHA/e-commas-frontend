@@ -1,6 +1,6 @@
 
 import { useNavigate } from "react-router-dom";
-import { LogOut, Monitor, Smartphone } from "lucide-react";
+import { Monitor, Smartphone } from "lucide-react";
 
 import Alert from "../ui/Alert";
 import Button from "../ui/Button";
@@ -60,7 +60,7 @@ export default function SessionList() {
 
             {logoutAll.isError && <Alert tone="error">{getErrorMessage(logoutAll.error)}</Alert>}
 
-            <Button variant="danger" icon={LogOut} loading={logoutAll.isPending} onClick={handleLogoutAll}>
+            <Button variant="danger" loading={logoutAll.isPending} onClick={handleLogoutAll}>
                 Sign out everywhere
             </Button>
         </div>

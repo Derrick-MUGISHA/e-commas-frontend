@@ -1,5 +1,4 @@
 
-import { CreditCard, Wand2 } from "lucide-react";
 
 import Button from "../ui/Button";
 import { TextField } from "../ui/FormField";
@@ -86,15 +85,13 @@ export default function CardFields({ values, setValues, errors = {}, holderName 
             {/* Test Cards */}
             <div className="rounded-2xl border border-dashed border-green-300/70 bg-green-50/50 p-4 text-xs text-emerald-800">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <p className="flex items-center gap-2 font-bold">
-                        <CreditCard size={15} aria-hidden="true" />
+                    <p className="font-bold">
                         Test payments, no real money is charged
                     </p>
 
                     <Button
                         variant="secondary"
                         size="sm"
-                        icon={Wand2}
                         onClick={() => setValues(testCard(holderName))}
                     >
                         Use test card

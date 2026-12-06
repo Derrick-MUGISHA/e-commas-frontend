@@ -1,6 +1,6 @@
 
 import { useParams } from "react-router-dom";
-import { ArrowLeft, Store } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import UserLayout from "../layout/UserLayout";
 import Container from "../components/ui/Container";
@@ -35,7 +35,6 @@ export default function ShopPage() {
 
                 {missing && (
                     <PageState
-                        icon={Store}
                         title="Shop not found"
                         description="This shop may have closed or been suspended."
                     >

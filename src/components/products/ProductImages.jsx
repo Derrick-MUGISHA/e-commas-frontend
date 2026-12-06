@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { ImagePlus, Star, Trash2, Upload } from "lucide-react";
+import { ImagePlus, Trash2 } from "lucide-react";
 
 import Card from "../ui/Card";
 import Alert from "../ui/Alert";
@@ -115,7 +115,6 @@ export default function ProductImages({ product }) {
                                 <Button
                                     variant="ghost"
                                     size="sm"
-                                    icon={Star}
                                     disabled={setThumbnail.isPending}
                                     onClick={() => setThumbnail.mutate({ id: product.id, imageId: image.id })}
                                 >
@@ -181,7 +180,6 @@ export default function ProductImages({ product }) {
 
                     <Button
                         type="submit"
-                        icon={Upload}
                         loading={upload.isPending}
                         disabled={!files.length || missing > 0 || tooMany}
                     >

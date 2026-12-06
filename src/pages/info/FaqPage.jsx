@@ -1,5 +1,5 @@
 
-import { ChevronDown, Headset } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 import UserLayout from "../../layout/UserLayout";
 import Container from "../../components/ui/Container";
@@ -15,7 +15,7 @@ export default function FaqPage() {
                 <PageHeader
                     title="Frequently asked questions"
                     description="Quick answers about accounts, orders, payment and selling."
-                    actions={<Button to="/contact" variant="secondary" icon={Headset}>Still need help?</Button>}
+                    actions={<Button to="/contact" variant="secondary">Still need help?</Button>}
                 />
 
                 {/* <details> opens and closes without any JavaScript. */}

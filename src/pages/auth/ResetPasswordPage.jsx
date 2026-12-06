@@ -1,7 +1,6 @@
 
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { LockKeyhole } from "lucide-react";
 
 import AuthCard from "../../components/auth/AuthCard";
 import Alert from "../../components/ui/Alert";
@@ -44,7 +43,6 @@ export default function ResetPasswordPage() {
 
     return (
         <AuthCard
-            icon={LockKeyhole}
             title="Choose a new password"
             description="You'll be signed out on every device, then you can log in again."
             footer={

@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useParams } from "react-router-dom";
-import { ArrowLeft, Ban, CheckCircle2, ReceiptText, UserX } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import DashboardLayout from "../../layout/DashboardLayout";
 import PageHeader from "../../components/ui/PageHeader";
@@ -35,7 +35,7 @@ export default function UserPage() {
 
             {isPending && <UserDetailSkeleton />}
 
-            {missing && <PageState icon={UserX} title="User not found" />}
+            {missing && <PageState title="User not found" />}
 
             {isError && !missing && <QueryError error={error} onRetry={refetch} />}
 
@@ -70,7 +70,7 @@ export default function UserPage() {
                             title="Latest orders"
                             className="lg:col-span-2"
                             actions={user.orderCount > 0 && (
-                                <Button to={`/dashboard/orders?userId=${user.id}`} variant="secondary" size="sm" icon={ReceiptText}>
+                                <Button to={`/dashboard/orders?userId=${user.id}`} variant="secondary" size="sm">
                                     All their orders
                                 </Button>
                             )}
@@ -146,7 +146,6 @@ function ShopStatus({ shop }) {
             <Button
                 variant={suspended ? "primary" : "danger"}
                 size="sm"
-                icon={suspended ? CheckCircle2 : Ban}
                 loading={setStatus.isPending}
                 onClick={handleClick}
             >
