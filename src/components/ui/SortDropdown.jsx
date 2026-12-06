@@ -1,32 +1,22 @@
-
 import { useEffect, useRef, useState } from "react";
-import {
-    SlidersHorizontal,
-    ChevronDown,
-    Sparkles,
-    ArrowDownNarrowWide,
-    ArrowDownWideNarrow,
-    Check
-} from "lucide-react";
+
+import { ChevronDown, Check } from "lucide-react";
 
 const sortOptions = [
     {
         value: "newest",
         label: "Newest first",
-        description: "Recently added products",
-        icon: Sparkles
+        description: "Recently added products"
     },
     {
         value: "lowest",
         label: "Lowest price",
-        description: "Price: low to high",
-        icon: ArrowDownNarrowWide
+        description: "Price: low to high"
     },
     {
         value: "highest",
         label: "Highest price",
-        description: "Price: high to low",
-        icon: ArrowDownWideNarrow
+        description: "Price: high to low"
     }
 ];
 
@@ -100,7 +90,7 @@ export default function SortDropdown({ value, onChange }) {
                 className={`
                     group flex w-full cursor-pointer
                     items-center gap-3 rounded-2xl
-                    border bg-white/80 p-2.5
+                    border bg-white/80 px-4 py-2.5
                     text-left backdrop-blur-2xl
                     shadow-sm shadow-emerald-900/5
                     transition-all duration-300
@@ -116,31 +106,6 @@ export default function SortDropdown({ value, onChange }) {
                 `}
             >
 
-                {/* Liquid Glass Icon */}
-                <span className="
-                    relative flex size-11 shrink-0
-                    items-center justify-center
-                    overflow-hidden rounded-xl
-                    border border-white/80
-                    bg-linear-to-br
-                    from-green-100 to-emerald-200
-                    text-emerald-700
-                    shadow-inner shadow-white/50
-                ">
-                    <span className="
-                        pointer-events-none absolute
-                        inset-x-1 top-1 h-1/2
-                        rounded-lg bg-linear-to-b
-                        from-white/80 to-transparent
-                    " />
-
-                    <SlidersHorizontal
-                        size={20}
-                        strokeWidth={1.8}
-                        className="relative"
-                        aria-hidden="true"
-                    />
-                </span>
 
                 {/* Selected Option */}
                 <span className="flex min-w-0 flex-1 flex-col">
@@ -210,7 +175,6 @@ export default function SortDropdown({ value, onChange }) {
                     >
 
                         {sortOptions.map((option) => {
-                            const Icon = option.icon;
                             const isSelected = value === option.value;
 
                             return (
@@ -232,35 +196,6 @@ export default function SortDropdown({ value, onChange }) {
                                         }
                                     `}
                                 >
-
-                                    {/* Option Icon */}
-                                    <span className={`
-                                        relative flex size-10 shrink-0
-                                        items-center justify-center
-                                        overflow-hidden rounded-xl
-                                        transition-all duration-200
-                                        ${isSelected
-                                            ? "border border-white/60 bg-linear-to-br from-green-400 to-emerald-700 text-white shadow-md shadow-green-500/20"
-                                            : "border border-green-100 bg-green-50 text-emerald-600"
-                                        }
-                                    `}>
-
-                                        {isSelected && (
-                                            <span className="
-                                                pointer-events-none absolute
-                                                inset-x-1 top-1 h-1/2
-                                                rounded-lg bg-linear-to-b
-                                                from-white/40 to-transparent
-                                            " />
-                                        )}
-
-                                        <Icon
-                                            size={19}
-                                            strokeWidth={1.8}
-                                            className="relative"
-                                            aria-hidden="true"
-                                        />
-                                    </span>
 
                                     {/* Option Details */}
                                     <span className="

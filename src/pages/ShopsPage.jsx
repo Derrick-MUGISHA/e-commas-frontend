@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, Store } from "lucide-react";
+import { Search } from "lucide-react";
 
 import UserLayout from "../layout/UserLayout";
 import Container from "../components/ui/Container";
@@ -54,7 +54,6 @@ export default function ShopsPage() {
 
                 {!isPending && !isError && !shops.length && (
                     <PageState
-                        icon={Store}
                         title="No shops found"
                         description={filters.search ? "Try another name." : "Shops will appear here once sellers join."}
                     />

@@ -1,6 +1,5 @@
 
 import { useLocation, useNavigate } from "react-router-dom";
-import { ShoppingCart, Zap } from "lucide-react";
 
 import WishlistButton from "./WishlistButton";
 import Alert from "../ui/Alert";
@@ -61,7 +60,6 @@ export default function PurchaseActions({ product, variant, quantity, available 
             <div className="grid gap-3 sm:grid-cols-2">
                 <Button
                     variant="secondary"
-                    icon={ShoppingCart}
                     loading={addToCart.isPending}
                     disabled={!canBuy}
                     onClick={handleAddToCart}
@@ -70,7 +68,6 @@ export default function PurchaseActions({ product, variant, quantity, available 
                 </Button>
 
                 <Button
-                    icon={Zap}
                     disabled={!canBuy}
                     onClick={handleBuyNow}
                 >

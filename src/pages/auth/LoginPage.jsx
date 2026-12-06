@@ -1,6 +1,5 @@
 
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LogIn } from "lucide-react";
 
 import AuthCard from "../../components/auth/AuthCard";
 import Alert from "../../components/ui/Alert";
@@ -39,7 +38,6 @@ export default function LoginPage() {
 
     return (
         <AuthCard
-            icon={LogIn}
             title="Welcome back"
             description="Log in to shop, track your orders and manage your store."
             footer={

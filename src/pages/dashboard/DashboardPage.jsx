@@ -1,5 +1,4 @@
 
-import { Banknote, ClipboardList, LayoutGrid, Package, PackageX, ReceiptText, Truck, Users } from "lucide-react";
 
 import DashboardLayout from "../../layout/DashboardLayout";
 import PageHeader from "../../components/ui/PageHeader";
@@ -54,10 +53,10 @@ function SellerOverview() {
             />
 
             <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <StatCard icon={Banknote} label="Revenue" value={formatPrice(stats.revenue)} />
-                <StatCard icon={ClipboardList} label="Orders sold" value={stats.ordersSold} to="/dashboard/shop-orders" />
-                <StatCard icon={Package} label="Products" value={stats.productCount} to="/dashboard/products" />
-                <StatCard icon={PackageX} label="Out of stock" value={stats.outOfStockProducts} to="/dashboard/products" />
+                <StatCard label="Revenue" value={formatPrice(stats.revenue)} />
+                <StatCard label="Orders sold" value={stats.ordersSold} to="/dashboard/shop-orders" />
+                <StatCard label="Products" value={stats.productCount} to="/dashboard/products" />
+                <StatCard label="Out of stock" value={stats.outOfStockProducts} to="/dashboard/products" />
             </div>
 
             <Card title="Shop details" description="Shown to customers on your shop page.">
@@ -86,10 +85,10 @@ function AdminOverview() {
             <PageHeader title="Admin overview" description="Everything happening in the marketplace." />
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <StatCard icon={Users} label="Users" value={users.data?.pagination.total} loading={users.isPending} to="/dashboard/users" />
-                <StatCard icon={ReceiptText} label="Orders" value={orders.data?.pagination.total} loading={orders.isPending} to="/dashboard/orders" />
-                <StatCard icon={Truck} label="Paid, waiting to ship" value={toShip.data?.pagination.total} loading={toShip.isPending} to="/dashboard/orders?status=PAID" />
-                <StatCard icon={LayoutGrid} label="Categories" value={categories?.length} loading={categoriesLoading} to="/dashboard/categories" />
+                <StatCard label="Users" value={users.data?.pagination.total} loading={users.isPending} to="/dashboard/users" />
+                <StatCard label="Orders" value={orders.data?.pagination.total} loading={orders.isPending} to="/dashboard/orders" />
+                <StatCard label="Paid, waiting to ship" value={toShip.data?.pagination.total} loading={toShip.isPending} to="/dashboard/orders?status=PAID" />
+                <StatCard label="Categories" value={categories?.length} loading={categoriesLoading} to="/dashboard/categories" />
             </div>
         </>
     );

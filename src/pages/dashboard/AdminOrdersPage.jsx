@@ -1,5 +1,4 @@
 
-import { ReceiptText, X } from "lucide-react";
 
 import DashboardLayout from "../../layout/DashboardLayout";
 import PageHeader from "../../components/ui/PageHeader";
@@ -26,7 +25,7 @@ export default function AdminOrdersPage() {
                 title="All orders"
                 description="Open an order to ship, deliver or cancel it."
                 actions={filters.userId && (
-                    <Button variant="secondary" size="sm" icon={X} onClick={() => setFilters({ userId: "" })}>
+                    <Button variant="secondary" size="sm" onClick={() => setFilters({ userId: "" })}>
                         Showing one customer · Clear
                     </Button>
                 )}
@@ -39,7 +38,7 @@ export default function AdminOrdersPage() {
             {isError && <QueryError error={error} onRetry={refetch} />}
 
             {data && !orders.length && (
-                <PageState icon={ReceiptText} title="No orders found" description="Try another status filter." />
+                <PageState title="No orders found" description="Try another status filter." />
             )}
 
             <ul className="space-y-3">

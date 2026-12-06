@@ -1,6 +1,5 @@
 
 import { Navigate, useLocation } from "react-router-dom";
-import { ShieldAlert } from "lucide-react";
 
 import { useMe } from "../../hooks/useAuth";
 import UserLayout from "../../layout/UserLayout";
@@ -34,7 +33,6 @@ export default function RequireAuth({ roles, children }) {
             <UserLayout>
                 <Container>
                     <PageState
-                        icon={ShieldAlert}
                         title="You don't have access to this page"
                         description="This area is for another type of account."
                     >

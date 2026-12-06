@@ -1,7 +1,6 @@
 
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Lock, ShoppingCart } from "lucide-react";
 
 import UserLayout from "../../layout/UserLayout";
 import Container from "../../components/ui/Container";
@@ -112,7 +111,6 @@ export default function CheckoutPage() {
             <UserLayout>
                 <Container>
                     <PageState
-                        icon={ShoppingCart}
                         title="Nothing to check out"
                         description="Your cart is empty. Add a product first."
                     >
@@ -190,7 +188,7 @@ export default function CheckoutPage() {
                             </Alert>
                         )}
 
-                        <Button type="submit" icon={Lock} loading={purchase.isPending} className="mt-5 w-full">
+                        <Button type="submit" loading={purchase.isPending} className="mt-5 w-full">
                             Pay {formatPrice(total)}
                         </Button>
                     </Card>

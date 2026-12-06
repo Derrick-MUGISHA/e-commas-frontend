@@ -1,10 +1,6 @@
 
 import { Link } from "react-router-dom";
-import {
-    ArrowRight,
-    Mail,
-    ShieldCheck
-} from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 
 import Logo from "../Logo";
 
@@ -217,7 +213,6 @@ export default function Footer({socialLinks, quickLinks, supportLinks}) {
                             text-xs font-medium text-emerald-700
                             backdrop-blur-lg
                         ">
-                            <ShieldCheck size={16} />
                             <span>Secure Shopping</span>
                         </div>
 

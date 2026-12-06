@@ -1,5 +1,4 @@
 
-import { ReceiptText } from "lucide-react";
 
 import UserLayout from "../../layout/UserLayout";
 import Container from "../../components/ui/Container";
@@ -36,7 +35,6 @@ export default function OrdersPage() {
 
                 {data && !orders.length && (
                     <PageState
-                        icon={ReceiptText}
                         title="No orders here"
                         description={filters.status ? "No orders with this status." : "When you buy something, it will show up here."}
                     >

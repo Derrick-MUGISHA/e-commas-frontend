@@ -4,17 +4,10 @@ import { Link } from "react-router-dom";
 import { Bone } from "../ui/Skeleton";
 
 // One number on the dashboard, optionally linking to the full list.
-export default function StatCard({ icon: Icon, label, value, to, loading = false }) {
+export default function StatCard({ label, value, to, loading = false }) {
 
     const content = (
         <>
-            <span className="
-                flex size-11 shrink-0 items-center justify-center
-                rounded-xl bg-green-100 text-emerald-700
-            ">
-                <Icon size={20} aria-hidden="true" />
-            </span>
-
             <span className="min-w-0">
                 <span className="block text-xs font-medium uppercase tracking-widest text-emerald-700/70">
                     {label}

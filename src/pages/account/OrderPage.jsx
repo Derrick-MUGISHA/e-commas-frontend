@@ -1,6 +1,6 @@
 
 import { useLocation, useParams } from "react-router-dom";
-import { ArrowLeft, PackageOpen, XCircle } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import UserLayout from "../../layout/UserLayout";
 import Container from "../../components/ui/Container";
@@ -42,7 +42,7 @@ export default function OrderPage() {
                 {isPending && <OrderDetailSkeleton />}
 
                 {missing && (
-                    <PageState icon={PackageOpen} title="Order not found" description="This order doesn't exist or isn't yours.">
+                    <PageState title="Order not found" description="This order doesn't exist or isn't yours.">
                         <Button to="/orders">My orders</Button>
                     </PageState>
                 )}
@@ -165,7 +165,6 @@ function OrderDetails({ order, user }) {
                                 {canCancel && (
                                     <Button
                                         variant="danger"
-                                        icon={XCircle}
                                         loading={cancel.isPending}
                                         onClick={handleCancel}
                                         className="w-full"

@@ -1,5 +1,4 @@
 
-import { CreditCard } from "lucide-react";
 
 import CardFields from "./CardFields";
 import Alert from "../ui/Alert";
@@ -42,7 +41,7 @@ export default function PayOrderForm({ order }) {
                 holderName={order.shippingAddress?.fullName}
             />
 
-            <Button type="submit" icon={CreditCard} loading={pay.isPending} className="w-full sm:w-auto">
+            <Button type="submit" loading={pay.isPending} className="w-full sm:w-auto">
                 Pay {formatPrice(order.total)}
             </Button>
         </form>

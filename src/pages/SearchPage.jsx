@@ -1,6 +1,5 @@
 
 import { useState } from "react";
-import { Search } from "lucide-react";
 
 import UserLayout from "../layout/UserLayout";
 import Container from "../components/ui/Container";
@@ -67,7 +66,7 @@ export default function SearchPage() {
                             className="flex-1"
                         />
 
-                        <Button type="submit" icon={Search}>
+                        <Button type="submit">
                             Search
                         </Button>
                     </form>

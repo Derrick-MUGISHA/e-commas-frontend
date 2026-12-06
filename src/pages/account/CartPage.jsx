@@ -1,5 +1,5 @@
 
-import { ArrowRight, ShoppingCart, Trash2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import UserLayout from "../../layout/UserLayout";
 import Container from "../../components/ui/Container";
@@ -37,7 +37,7 @@ export default function CartPage() {
                     title="Your cart"
                     description={cart && `${cart.itemCount} ${cart.itemCount === 1 ? "item" : "items"}`}
                     actions={items.length > 0 && (
-                        <Button variant="danger" size="sm" icon={Trash2} disabled={busy} onClick={handleClear}>
+                        <Button variant="danger" size="sm" disabled={busy} onClick={handleClear}>
                             Clear cart
                         </Button>
                     )}
@@ -49,7 +49,6 @@ export default function CartPage() {
 
                 {cart && !items.length && (
                     <PageState
-                        icon={ShoppingCart}
                         title="Your cart is empty"
                         description="Find something you like and add it to your cart."
                     >

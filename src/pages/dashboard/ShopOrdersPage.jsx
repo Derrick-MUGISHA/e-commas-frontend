@@ -1,5 +1,5 @@
 
-import { ClipboardList, Info } from "lucide-react";
+import { Info } from "lucide-react";
 
 import DashboardLayout from "../../layout/DashboardLayout";
 import PageHeader from "../../components/ui/PageHeader";
@@ -38,7 +38,6 @@ export default function ShopOrdersPage() {
 
             {data && !orders.length && (
                 <PageState
-                    icon={ClipboardList}
                     title="No orders yet"
                     description={filters.status ? "No orders with this status." : "Orders for your products will appear here."}
                 />

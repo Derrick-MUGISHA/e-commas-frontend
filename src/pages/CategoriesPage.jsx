@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { ArrowUpRight, LayoutGrid } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import UserLayout from "../layout/UserLayout";
 import Container from "../components/ui/Container";
@@ -22,13 +22,12 @@ export default function CategoriesPage() {
                     description="Pick a category to see its products."
                 />
 
-                {isPending && <TileGridSkeleton label="Loading categories" icon="size-12 rounded-xl" arrow />}
+                {isPending && <TileGridSkeleton label="Loading categories" icon={null} arrow />}
 
                 {isError && <QueryError error={error} onRetry={refetch} />}
 
                 {!isPending && !isError && !categories.length && (
                     <PageState
-                        icon={LayoutGrid}
                         title="No categories yet"
                         description="Categories will appear here once they are added."
                     />
@@ -48,12 +47,6 @@ export default function CategoriesPage() {
                                     hover:shadow-lg hover:shadow-green-900/10
                                 "
                             >
-                                <span className="
-                                    flex size-12 shrink-0 items-center justify-center
-                                    rounded-xl bg-green-100 text-emerald-700
-                                ">
-                                    <LayoutGrid size={22} aria-hidden="true" />
-                                </span>
 
                                 <span className="min-w-0 flex-1">
                                     <span className="block font-bold capitalize">

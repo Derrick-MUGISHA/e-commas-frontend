@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { ArrowUpRight, ImageOff, Images } from "lucide-react";
+import { ImageOff, Images } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
 export default function ProductCard({ product }) {
@@ -140,30 +140,6 @@ export default function ProductCard({ product }) {
                     ">
                         {Number(product.price).toLocaleString("en-RW")} RWF
                     </strong>
-
-                    <span className="
-                        relative flex size-8 shrink-0
-                        items-center justify-center
-                        overflow-hidden rounded-lg
-                        border border-white/60
-                        bg-linear-to-br
-                        from-green-400 to-emerald-700
-                        text-white shadow-md
-                        shadow-green-500/20
-                    ">
-                        <span className="
-                            pointer-events-none absolute
-                            inset-x-1 top-0.5 h-1/2
-                            rounded-md bg-linear-to-b
-                            from-white/40 to-transparent
-                        " />
-
-                        <ArrowUpRight
-                            size={16}
-                            aria-hidden="true"
-                            className="relative z-10"
-                        />
-                    </span>
                 </div>
             </div>
         </Link>
