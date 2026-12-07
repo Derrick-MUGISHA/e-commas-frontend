@@ -16,6 +16,7 @@ export default function UserLayout({ children }) {
       <Navigation
         menuItems={navigationItems}
         isAuthenticated={Boolean(user)}
+        userEmail={user?.email}
         showDashboard={["SELLER", "ADMIN"].includes(user?.role)}
         cartCount={cart?.itemCount || 0}
         wishlistCount={wishlist.length}

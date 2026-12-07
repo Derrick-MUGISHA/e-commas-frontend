@@ -1,11 +1,14 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { browseProducts, getProductsByCategory, getPublicProduct, getPublicProducts } from '../api/Products/product'
 
+export const productsQuery = {
+  queryKey: ['public-products', 'all'],
+  queryFn: ({ signal }) => getPublicProducts(signal),
+  staleTime: 60 * 1000,
+}
+
 export function useProducts() {
-  return useQuery({
-    queryKey: ['public-products', 'all'],
-    queryFn: ({ signal }) => getPublicProducts(signal),
-  })
+  return useQuery(productsQuery)
 }
 
 // One page of products with filters (search, category, shop, price, stock, sort).
