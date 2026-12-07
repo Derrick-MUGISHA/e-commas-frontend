@@ -12,6 +12,7 @@ import {
   resetPassword,
   verifyEmail,
 } from '../api/Auth/auth'
+import { productsQuery } from './useProducts'
 
 const meQuery = {
   queryKey: ['me'],
@@ -56,8 +57,16 @@ export function useResendVerification() {
 }
 
 export function useLogin() {
+  const queryClient = useQueryClient()
   const reloadMe = useReloadMe()
-  return useMutation({ mutationFn: loginUser, onSuccess: reloadMe })
+  return useMutation({
+    mutationFn: loginUser,
+    onSuccess: () => {
+      // Warm the catalogue while the profile loads, so the store is ready after the redirect.
+      queryClient.prefetchQuery(productsQuery)
+      return reloadMe()
+    },
+  })
 }
 
 export function useLogout() {

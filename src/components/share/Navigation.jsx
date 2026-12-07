@@ -18,12 +18,14 @@ import Logo from "../Logo";
 export default function Navigation({
     menuItems = [],
     isAuthenticated = false,
+    userEmail = "",
     showDashboard = false,
     cartCount = 0,
     wishlistCount = 0
 }) {
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const accountLabel = userEmail ? userEmail.split("@")[0] : "My Account";
 
     const getLinkClass = ({ isActive }) => `
         flex items-center gap-2 rounded-xl px-4 py-3
@@ -160,10 +162,11 @@ export default function Navigation({
 
                                     <NavLink
                                         to="/profile"
+                                        title={userEmail || undefined}
                                         className={secondaryButtonClass}
                                     >
                                         <CircleUserRound size={19} />
-                                        My Account
+                                        <span className="max-w-32 truncate">{accountLabel}</span>
                                     </NavLink>
                                 </>
                             ) : (
@@ -307,7 +310,7 @@ export default function Navigation({
                                         onClick={() => setIsMenuOpen(false)}
                                     >
                                         <CircleUserRound size={20} />
-                                        My Account
+                                        <span className="truncate">{accountLabel}</span>
                                     </NavLink>
                                 </div>
                             ) : (
