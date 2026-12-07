@@ -1,7 +1,8 @@
 import axios from 'axios'
 
 export const request = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
+  // Same-origin by default (see vercel.json): cross-site cookies are blocked by browsers.
+  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
   // The API keeps the session in httpOnly cookies, so every request must send them.
   withCredentials: true,
   headers: {
